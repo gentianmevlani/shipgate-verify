@@ -1,0 +1,80 @@
+{
+  "trustRoot": {
+    "schema": "shipgate.trust-root.v1",
+    "ownerLabel": "shipgate-rc1-release",
+    "createdAt": "2026-12-29T07:07:27.485Z",
+    "trustedFingerprints": [
+      "cc38975c531c8b360de85b03d2879812e5bce06dbda6e161f5a813a6c2ced0ad"
+    ],
+    "trustedPublicKeys": [
+      "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAD+xr7Y1mN/5WLKlUAEhdyVF117ts5gG0R+F96KyG2wI=\n-----END PUBLIC KEY-----\n"
+    ]
+  },
+  "complianceReceipt": {
+    "schema": "shipgate.compliance-receipt.v1",
+    "payload": {
+      "vertical": "fintech-payments",
+      "issuedAt": "2026-12-29T07:07:28.343Z",
+      "verdict": "PASS",
+      "git": {
+        "baseRef": "main",
+        "headRef": "HEAD",
+        "baseSha": "7d1579a32a486d62c89ed3592040fcab45caa1bc",
+        "headSha": "32f84d70164c4d6fe57102501306e513c1591950"
+      },
+      "solvers": {
+        "dualQuorumRequired": true,
+        "z3Version": "4.16.0",
+        "cvc5Version": "1.3.4",
+        "gateElapsedMs": 136.31,
+        "withinInteractiveTwoSecondBudget": true
+      },
+      "files": [
+        {
+          "path": "src/allowance-kernel.ts",
+          "sha256": "62987f8a96ccc5e8bbf5850eea85150c808b2dc3eac0b96ff9d8b2761e1f9061"
+        }
+      ],
+      "proofSummary": {
+        "provenRulesCount": 1,
+        "brokenRulesCount": 0,
+        "unapprovedWeakeningsCount": 0,
+        "wasmPacksLoaded": 3,
+        "wasmFindingsCount": 0,
+        "authorityDiffVerdict": "PROVEN_NO_WIDENING"
+      },
+      "coverage": {
+        "codeFiles": 1,
+        "endpoints": 0,
+        "endpointsJudged": 0,
+        "clientFiles": 0,
+        "ruleFunctions": 1,
+        "authoritySinks": 0,
+        "judgedNothing": false
+      },
+      "ownerAmendments": [],
+      "controls": {
+        "soc2": [
+          "CC8.1",
+          "CC6.1",
+          "CC7.1"
+        ],
+        "pciDss": [
+          "6.3.2",
+          "6.4.1",
+          "6.5.1"
+        ],
+        "financialControls": [
+          "ITGC-CHG-01",
+          "SOX-404-DUAL-ORACLE"
+        ]
+      }
+    },
+    "attestation": {
+      "payloadSha256": "7d9c622086cef9998f2217ca01871290659bcb8fd70f68d2a989abb556825ac2",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAD+xr7Y1mN/5WLKlUAEhdyVF117ts5gG0R+F96KyG2wI=\n-----END PUBLIC KEY-----\n",
+      "publicKeyFingerprint": "cc38975c531c8b360de85b03d2879812e5bce06dbda6e161f5a813a6c2ced0ad",
+      "signatureBase64": "oKBg+4xY/pQE6YtU7Z8/ClQLd2U4zeKeD6W4i5X6BEocdHDbGA6zL9lH5+pTB8ozziiIYwxWhbSJmHCUXLcDCw=="
+    }
+  }
+}

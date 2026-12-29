@@ -1,0 +1,16 @@
+#!/usr/bin/env node
+import{readFileSync as I}from"node:fs";import{resolve as b}from"node:path";import{compileExecutableIslx as k,linkCapabilities as $}from"./index.mjs";import{createKernelInstance as x}from"./interpreter.mjs";import{INTRINSICS as w,IslxBytes as N}from"./intrinsics.mjs";function y(t){if(t==null)return"null";if(typeof t=="boolean")return t?"true":"false";if(typeof t=="number")return Number.isFinite(t)?String(t):"null";if(typeof t=="bigint")return t.toString(10);if(typeof t=="string")return JSON.stringify(t);if(t instanceof N)return JSON.stringify(w.bytes_to_b64(t));if(Array.isArray(t))return`[${t.map(y).join(",")}]`;if(typeof t=="object"){const l=Object.keys(t),c=[];for(let p=0;p<l.length;p+=1){const f=l[p],a=t[f];a!==void 0&&c.push(`${JSON.stringify(f)}:${y(a)}`)}return`{${c.join(",")}}`}return"null"}function g(t){process.stdout.write(`${y(t)}
+`)}function O(t){let l=!1,c=null,p=5e6;const f=[];for(let e=0;e<t.length;e+=1){const r=t[e];r==="--ir"?l=!0:r==="--max-steps"&&e+1<t.length?(p=Number(t[e+1])||5e6,e+=1):r==="--cap"&&e+1<t.length?(f.push(t[e+1]),e+=1):c||(c=r)}c||(process.stderr.write(`Usage: node packages/kernel/stdio-entry.mjs [--ir] [--cap id=path]... <file.islx>
+`),process.exit(1));const a=b(c),m=I(a,"utf8");let s;if(l||a.endsWith(".json"))s=JSON.parse(m);else{const e=k(m);e.ok||(process.stderr.write(`SkimpCode kernel compile error:
+${e.errors.map(r=>`  [${r.code}] ${r.message}`).join(`
+`)}
+`),process.exit(1)),s=e.programIr}if(f.length>0){const e={};for(const n of f){const i=n.indexOf("=");if(i===-1)continue;const o=n.slice(0,i),u=b(n.slice(i+1)),h=I(u,"utf8");if(u.endsWith(".json")){const d=JSON.parse(h);e[o]=d.programIr||d}else{const d=k(h);d.ok||(process.stderr.write(`SkimpCode capability '${o}' compile error:
+${d.errors.map(S=>`  [${S.code}] ${S.message}`).join(`
+`)}
+`),process.exit(1)),e[o]=d.programIr}}const r=$(s,e);r.ok||(process.stderr.write(`SkimpCode capability link error:
+${r.errors.map(n=>`  [${n.code}] ${n.message}`).join(`
+`)}
+`),process.exit(1)),s=r.programIr}return{programIr:s,maxSteps:p}}function j(){const{programIr:t,maxSteps:l}=O(process.argv.slice(2)),c=x(t,{maxSteps:l});let p=1;const f=new Map;function a(e){return(r,n)=>{const i=p;return p+=1,new Promise((o,u)=>{f.set(i,{resolve:o,reject:u}),g({type:"effect",callId:e,effectId:i,effect:r,args:n??{}})})}}function m(e){if(!(!e||typeof e!="object")){if(e.type==="effect_result"){const r=f.get(e.effectId);r&&(f.delete(e.effectId),r.resolve(e.result));return}if(e.type==="call"){const r=e.callId,n=e.method,i=e.params??{};Promise.resolve().then(async()=>n==="ping"?c.ping():n==="reset"?await c.reset(i,a(r)):await c.call(n,i,a(r))).then(o=>{g({type:"result",callId:r,result:o===void 0?null:o})}).catch(o=>{g({type:"error",callId:r,code:o?.code||"KERNEL_ERROR",error:String(o?.message||o)})})}}}process.stdin.setEncoding("utf8");let s="";process.stdin.on("data",e=>{s+=e;let r=s.indexOf(`
+`);for(;r!==-1;){const n=s.slice(0,r).trim();if(s=s.slice(r+1),n.length>0)try{const i=JSON.parse(n);m(i)}catch(i){process.stderr.write(`Malformed JSON frame ignored: ${i.message}
+`)}r=s.indexOf(`
+`)}}),process.stdin.on("end",()=>{if(s.trim().length>0)try{m(JSON.parse(s.trim()))}catch{}})}j();

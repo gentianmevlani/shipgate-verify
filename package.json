@@ -1,0 +1,52 @@
+{
+  "name": "@ship-gate/verify",
+  "version": "1.1.0",
+  "description": "Zero-custody Dual-SMT (Z3 + cvc5) + Ed25519-signed WebAssembly PR merge gate and CLI for SkimpCode & ShipGate",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gentianmevlani/shipgate-verify.git"
+  },
+  "bin": {
+    "shipgate-verify": "./bin/shipgate-verify.mjs",
+    "verify": "./bin/shipgate-verify.mjs"
+  },
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "files": [
+    "bin",
+    "index.mjs",
+    "packages",
+    "action.yml",
+    "README.md",
+    "PROOFS.md",
+    "examples",
+    "LICENSE.md",
+    "NOTICE.md"
+  ],
+  "dependencies": {
+    "typescript": "5.9.3"
+  },
+  "optionalDependencies": {
+    "playwright-core": "1.65.1"
+  },
+  "engines": {
+    "node": ">=20.20.2"
+  },
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "keywords": [
+    "shipgate",
+    "formal-verification",
+    "smt",
+    "z3",
+    "cvc5",
+    "wasm",
+    "github-action",
+    "ci-gate"
+  ]
+}
